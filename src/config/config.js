@@ -11,7 +11,7 @@ const config = {
   EMAIL_USER: process.env.EMAIL_USER || "",
   EMAIL_PASS: process.env.EMAIL_PASS || "",
   ADSENSEID: process.env.NEXT_PUBLIC_ADSENSE_ID || "",
-  SLOT: process.env.SLOT || "",
+  SLOT: process.env.NEXT_PUBLIC_SLOT || "",
 };
 
 export default config;

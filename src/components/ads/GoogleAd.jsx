@@ -50,6 +50,9 @@ const GoogleAd = ({
   const ADSENSE_CLIENT = config.ADSENSEID;
   const SLOTID =  config.SLOT;
 
+  console.log("SLOTID", SLOTID)
+  console.log("ADSENSE_CLIENT", ADSENSE_CLIENT)
+
   useEffect(() => {
     if (isDevelopment) return;
 
