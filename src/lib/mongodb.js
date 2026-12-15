@@ -32,7 +32,7 @@ const connectDatabase = async () => {
 
     cached.conn = await cached.promise;
 
-    console.log("MongoDB connected successfully");
+    //console.log("MongoDB connected successfully");
 
     return cached.conn;
   } catch (error) {

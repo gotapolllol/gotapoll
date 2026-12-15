@@ -113,9 +113,9 @@ const getPolls = async (query, user) => {
     Poll.countDocuments(matchQuery),
   ]);
 
-  // console.log("totalPolls-->>>",totalPolls)
-  // console.log("=--->>>",page)
-  // console.log("totalpage:-->>",Math.ceil(totalPolls / limit),)
+  //console.log("totalPolls-->>>",totalPolls)
+  //console.log("=--->>>",page)
+  //console.log("totalpage:-->>",Math.ceil(totalPolls / limit),)
 
   return {
     polls,
@@ -416,7 +416,7 @@ const submitVote = async (pollId, body, ipAddress) => {
   } else {
     const conditions = [];
 
-    console.log(vote[0].votes[0].userId);
+    //console.log(vote[0].votes[0].userId);
 
     if (userId) {
       conditions.push({ userId });
@@ -504,7 +504,7 @@ const submitVote = async (pollId, body, ipAddress) => {
 const updatePoll = async (pollId, data) => {
   const poll = await Poll.findById(pollId);
 
-  // console.log(data);
+  //console.log(data);
 
   if (!poll) {
     const error = new Error("Poll not found");
@@ -694,7 +694,7 @@ const getActivePolls = async (query = {}) => {
     ]),
   ]);
 
-  // console.log(polls[0]);
+  //console.log(polls[0]);
   const totalRecords = totalPage[0]?.total || 0;
   return {
     polls: polls,

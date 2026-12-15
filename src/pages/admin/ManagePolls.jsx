@@ -67,7 +67,7 @@ const ManagePolls = () => {
         );
 
         setPolls(response?.data?.polls || []);
-        // console.log(response?.data?.pagination)
+        //console.log(response?.data?.pagination)
         setPagination(response?.data?.pagination);
         serCategory((prev) => ({ ...prev, selectedCategory: category }));
       } catch (err) {
@@ -79,7 +79,7 @@ const ManagePolls = () => {
     [page, limit],
   );
 
-  // console.log(pagination);
+  //console.log(pagination);
 
   const getCategory = async () => {
     try {
@@ -147,7 +147,7 @@ const ManagePolls = () => {
     );
   };
 
-  // console.log(search);
+  //console.log(search);
 
   return (
     <>

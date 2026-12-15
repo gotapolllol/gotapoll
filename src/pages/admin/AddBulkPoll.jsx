@@ -64,11 +64,6 @@ function AddBulkPoll({
         polls = response.data;
       }
 
-      if (!Array.isArray(polls) || polls.length === 0) {
-        showToast("No polls available to download.", "error");
-        return;
-      }
-
       // Format poll data
       const formattedData = polls.map((poll) => ({
         _id: poll._id?.toString() || "",
@@ -501,7 +496,7 @@ function AddBulkPoll({
         }
       });
 
-      console.log("jsonDataArray:-->>", jsonDataArray);
+      //console.log("jsonDataArray:-->>", jsonDataArray);
 
       setUploadData({
         data: jsonDataArray,

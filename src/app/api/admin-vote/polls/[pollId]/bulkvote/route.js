@@ -84,7 +84,7 @@ export const DELETE = withDatabase(async (request, context) => {
 
     const { pollId } = await context.params;
 
-    console.log(pollId)
+    //console.log(pollId)
     const validation = await validate(
       deleteBulkVoteSchema,
       request,

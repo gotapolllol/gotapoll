@@ -219,7 +219,7 @@ const getBulkVote = async (pollId, page = 1, limit = 2) => {
 
   const skip = (Number(page) - 1) * Number(limit);
 
-  // console.log(skip)
+  //console.log(skip)
 
   const [aggregateData, voteData] = await Promise.all([
     Vote.aggregate([
@@ -287,77 +287,106 @@ const getBulkVote = async (pollId, page = 1, limit = 2) => {
       },
     ]),
 
-    Vote.aggregate([
+    Poll.aggregate([
       {
         $match: {
-          pollId: pollObjectId,
+          _id: pollObjectId,
         },
       },
       {
-        $unwind: "$votes",
-      },
-      {
-        $group: {
-          _id: "$votes.optionId",
-          count: { $sum: 1 },
-          limitSystemVotes: { $first: "$limitSystemVotes" },
-        },
+        $unwind: "$options",
       },
       {
         $lookup: {
-          from: "polls",
+          from: "votes",
           let: {
-            optionId: "$_id",
+            optionId: "$options._id",
+            optionText: "$options.text",
           },
           pipeline: [
             {
               $match: {
-                _id: pollObjectId,
+                pollId: pollObjectId,
               },
             },
             {
-              $unwind: "$options",
-            },
-            {
-              $match: {
-                $expr: {
-                  $eq: [
-                    { $toString: "$options._id" },
-                    { $toString: "$$optionId" },
-                  ],
-                },
+              $facet: {
+                metadata: [
+                  {
+                    $group: {
+                      _id: null,
+                      limitSystemVotes: {
+                        $first: "$limitSystemVotes",
+                      },
+                    },
+                  },
+                ],
+                counts: [
+                  { $unwind: "$votes" },
+                  {
+                    $match: {
+                      $expr: {
+                        $or: [
+                          {
+                            $and: [
+                              { $ne: ["$$optionId", null] },
+                              {
+                                $eq: [
+                                  { $toString: "$votes.optionId" },
+                                  { $toString: "$$optionId" },
+                                ],
+                              },
+                            ],
+                          },
+                          {
+                            $and: [
+                              { $eq: ["$$optionId", null] },
+                              {
+                                $eq: ["$votes.optionText", "$$optionText"],
+                              },
+                            ],
+                          },
+                        ],
+                      },
+                    },
+                  },
+                  {
+                    $count: "count",
+                  },
+                ],
               },
             },
             {
               $project: {
                 _id: 0,
-                text: "$options.text",
-                order: "$options.order",
+                limitSystemVotes: {
+                  $arrayElemAt: ["$metadata.limitSystemVotes", 0],
+                },
+                count: {
+                  $ifNull: [{ $arrayElemAt: ["$counts.count", 0] }, 0],
+                },
               },
             },
           ],
-          as: "optionData",
-        },
-      },
-      {
-        $sort: {
-          "optionData.order": 1,
+          as: "voteData",
         },
       },
       {
         $group: {
-          _id: null,
-          limitSystemVotes: { $first: "$limitSystemVotes" },
+          _id: "$_id",
+          limitSystemVotes: {
+            $first: {
+              $arrayElemAt: ["$voteData.limitSystemVotes", 0],
+            },
+          },
           options: {
             $push: {
-              optionId: "$_id",
-              text: {
-                $arrayElemAt: ["$optionData.text", 0],
+              optionId: "$options._id",
+              text: "$options.text",
+              order: "$options.order",
+              votes: {
+                $ifNull: [{ $arrayElemAt: ["$voteData.count", 0] }, 0],
               },
-              order: {
-                $arrayElemAt: ["$optionData.order", 0],
-              },
-              votes: "$count",
             },
           },
         },
@@ -373,7 +402,7 @@ const getBulkVote = async (pollId, page = 1, limit = 2) => {
   ]);
   const result = aggregateData[0];
 
-  // console.log(result?.data);
+  //console.log(voteData[0]);
 
   const total = result.totalCount[0]?.total || 0;
 
@@ -521,7 +550,7 @@ const bulkPolldonwloadService = async (categoryid, user) => {
     )
     .lean();
 
-  // console.log(pollData);
+  //console.log(pollData);
 
   return pollData;
 };
@@ -530,7 +559,7 @@ const bulkPolluploadService = async (categoryid, data, user) => {
   try {
     const { withId = [], withoutId = [] } = data;
 
-    // console.log("123>---",withId)
+    //console.log("123>---",withId)
     const bulkOperations = [
       ...withId.map(({ _id, ...poll }) => ({
         updateOne: {
@@ -570,9 +599,9 @@ const bulkPolluploadService = async (categoryid, data, user) => {
       };
     }
 
-    // console.log(JSON.stringify(bulkOperations))
-    // console.log("-->>",withoutId)
-    // console.log("123>---",withId)
+    //console.log(JSON.stringify(bulkOperations))
+    //console.log("-->>",withoutId)
+    //console.log("123>---",withId)
 
     const result = await Poll.bulkWrite(bulkOperations, {
       ordered: false,

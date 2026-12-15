@@ -33,7 +33,7 @@ export const GET = withDatabase(async (request, context) => {
     return success("Message fetched successfully", message);
 
   } catch (error) {
-    console.log(error)
+    //console.log(error)
      return errorMiddleware(error);
   }
 });

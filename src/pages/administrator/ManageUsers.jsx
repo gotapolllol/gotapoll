@@ -180,9 +180,9 @@ const ManageUsers = () => {
     return User;
   };
 
-  // console.log(user.role === "administrator");
+  //console.log(user.role === "administrator");
 
-  // console.log(chatmsg)
+  //console.log(chatmsg)
 
   if(!chatmsg){
     return (

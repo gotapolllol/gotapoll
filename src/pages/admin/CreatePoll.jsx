@@ -95,7 +95,7 @@ const CreatePoll = () => {
     fetchPoll();
   }, [pollId, isEdit,]);
 
-  // console.log(form);
+  //console.log(form);
 
   const handleChange = (e) => {
     setForm((prev) => ({

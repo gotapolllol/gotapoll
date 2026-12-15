@@ -59,7 +59,7 @@ export const POST = withDatabase(async (request, context) => {
 
     if (validation instanceof Response) return validation;
 
-    // console.log(validation.body)
+    //console.log(validation.body)
 
     const polls = await bulkPolluploadService(
       categoryid,

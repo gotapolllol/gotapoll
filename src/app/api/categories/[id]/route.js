@@ -54,8 +54,8 @@ export const PATCH = withDatabase(async (request, context) => {
       return validation;
     }
 
-    console.log("Category ID:", id);
-    console.log("Request body:", validation.body);
+    //console.log("Category ID:", id);
+    //console.log("Request body:", validation.body);
 
     const category = await deleteCategory(
       id,
@@ -68,7 +68,7 @@ export const PATCH = withDatabase(async (request, context) => {
     );
 
   } catch (error) {
-    console.log(error)
+    //console.log(error)
     return errorMiddleware(error);
   }
 });

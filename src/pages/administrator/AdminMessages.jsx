@@ -132,11 +132,11 @@ const AdminMessages = ({ chatmsg, setChatmsg }) => {
         ...prev,
         loading: false,
       }));
-      console.log(error);
+      //console.log(error);
     }
   };
 
-  // console.log(selectedUser);
+  //console.log(selectedUser);
 
   useEffect(() => {
     getUserList(1);

@@ -46,12 +46,9 @@ const GoogleAd = ({
   const adRef = useRef(null);
   const initialized = useRef(false);
 
-  const isDevelopment = config.NODE_ENV === "development";
+  const isDevelopment = config.environment === "development";
   const ADSENSE_CLIENT = config.ADSENSEID;
   const SLOTID = config.SLOT || slot;
-
-  console.log("SLOTID==>", SLOTID)
-  console.log("ADSENSE_CLIENT==>>", ADSENSE_CLIENT)
 
   useEffect(() => {
     if (isDevelopment || initialized.current) return;
@@ -69,6 +66,8 @@ const GoogleAd = ({
       console.error("AdSense initialization failed:", error);
     }
   }, [isDevelopment, SLOTID, ADSENSE_CLIENT,]);
+
+  //console.log(isDevelopment)
 
   if (isDevelopment) {
     const adIndex = Math.abs(Number(SLOTID) || 0) % mockAds.length;
@@ -168,7 +167,7 @@ const GoogleAd = ({
         }}
         data-ad-client={ADSENSE_CLIENT}
         data-ad-slot={SLOTID}
-        data-ad-format={format}
+        data-ad-format="auto"
         data-full-width-responsive="true"
       />
     </div>

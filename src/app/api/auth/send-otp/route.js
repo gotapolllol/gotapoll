@@ -9,7 +9,7 @@ import { withDatabase } from "@/lib/withDatabase";
 
 async function handler(request) {
   try {
-    console.log("SEND OTP API CALLED");
+    //console.log("SEND OTP API CALLED");
     // Validate request
     const validation = await validate(
       sendOtpSchema,

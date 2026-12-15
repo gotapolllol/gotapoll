@@ -27,7 +27,7 @@ export const GET = withDatabase(async (request) => {
     return success("Users fetched successfully", users);
 
   } catch (error) {
-    console.log(error)
+    //console.log(error)
     return errorMiddleware(error);
   }
 });

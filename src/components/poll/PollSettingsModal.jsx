@@ -1,16 +1,10 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import {
-  X
-} from "lucide-react";
+import { X } from "lucide-react";
 import { updatePoll } from "@/api/voteRequest.api";
 
-const PollSettingsModal = ({
-  popup,
-  setPopup,
-  pollId
-}) => {
+const PollSettingsModal = ({ popup, setPopup, pollId }) => {
   if (!popup.open) return null;
 
   const handleClose = () => {
@@ -21,13 +15,12 @@ const PollSettingsModal = ({
     }));
   };
 
-    const handleUpdatePoll = async () => {
+  const handleUpdatePoll = async () => {
     try {
       setPopup((prev) => ({ ...prev, loading: true }));
 
       const data = {
         limitSystemVotes: Number(popup.data.limitSystemVotes),
-
       };
 
       await updatePoll(pollId, data);
@@ -41,13 +34,10 @@ const PollSettingsModal = ({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
       <div className="w-full max-w-md rounded-2xl bg-white shadow-xl">
-
         {/* Header */}
         <div className="flex items-center justify-between border-b p-5">
           <div>
-            <h2 className="text-lg font-bold text-slate-800">
-              Poll Settings
-            </h2>
+            <h2 className="text-lg font-bold text-slate-800">Poll Settings</h2>
             <p className="mt-1 text-xs text-slate-500">
               Manage poll vote limits
             </p>
@@ -64,7 +54,8 @@ const PollSettingsModal = ({
         {/* Body */}
         <div className="space-y-5 p-5">
           {popup.loading ? (
-            <div className="py-10 text-center text-sm text-slate-500">
+            <div className="flex items-center justify-center gap-2 py-10 text-sm text-slate-500">
+              <span className="h-4 w-4 animate-spin rounded-full border-2 border-slate-300 border-t-blue-500"></span>
               Loading poll details...
             </div>
           ) : popup.data ? (
@@ -96,9 +87,7 @@ const PollSettingsModal = ({
                       data: {
                         ...prev.data,
                         limitSystemVotes:
-                          e.target.value === ""
-                            ? ""
-                            : Number(e.target.value),
+                          e.target.value === "" ? "" : Number(e.target.value),
                       },
                     }));
                   }}
@@ -135,7 +124,6 @@ const PollSettingsModal = ({
             {popup.loading ? "Saving..." : "Save Changes"}
           </button>
         </div>
-
       </div>
     </div>
   );

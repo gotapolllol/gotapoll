@@ -26,7 +26,7 @@ async function handler(request, context) {
 
     if (validation instanceof Response) return validation;
 
-    console.log(validation.body)
+    //console.log(validation.body)
 
     const vote = await submitVote(pollId, validation.body, ipAddress);
 

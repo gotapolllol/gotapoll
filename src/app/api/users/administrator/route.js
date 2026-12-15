@@ -46,7 +46,7 @@ async function handler(request) {
     );
 
   } catch (error) {
-    console.log(error)
+    //console.log(error)
     return errorMiddleware(error);
   }
 }

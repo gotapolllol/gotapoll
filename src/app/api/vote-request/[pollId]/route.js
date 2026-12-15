@@ -27,7 +27,7 @@ export const GET = withDatabase(async (request, context) => {
 
     if (validation instanceof Response) return validation;
 
-    console.log(validation.query)
+    //console.log(validation.query)
 
     const messages = await getVoteRequestMessagesService(
       pollId,
@@ -41,7 +41,7 @@ export const GET = withDatabase(async (request, context) => {
     );
 
   } catch (error) {
-    console.log(error)
+    //console.log(error)
     return errorMiddleware(error);
   }
 });
