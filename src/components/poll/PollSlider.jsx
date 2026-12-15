@@ -104,7 +104,6 @@ const PollSlider = ({ displayedPolls = [] }) => {
               ) : (
                 <div className="flex justify-center">
                   <GoogleAd
-                    slot="6355419"
                     format="mediumRectangle"
                     className="w-full"
                   />
@@ -129,7 +128,6 @@ const PollSlider = ({ displayedPolls = [] }) => {
             ) : (
               <div className="flex h-full items-center justify-center">
                 <GoogleAd
-                  slot="6355419"
                   format="mediumRectangle"
                   className="w-full"
                 />

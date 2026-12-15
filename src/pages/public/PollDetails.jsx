@@ -256,7 +256,6 @@ const PollDetails = ({ pollId }) => {
             {/* Mobile Advertisement - 970 x 90 */}
             <div className="block md:hidden my-6 w-full overflow-hidden">
               <GoogleAd
-                slot="6355419"
                 format="largeLeaderboard"
                 className="w-full"
               />
@@ -419,7 +418,6 @@ const PollDetails = ({ pollId }) => {
             {/* Mobile Advertisement - 970 x 90 */}
             <div className="block md:hidden my-6 w-full overflow-hidden">
               <GoogleAd
-                slot="6355419"
                 format="largeLeaderboard"
                 className="w-full"
               />
@@ -534,21 +532,18 @@ const PollDetails = ({ pollId }) => {
           <aside className="hidden md:block lg:col-span-3 space-y-6">
             {/* 336 x 280 */}
             <GoogleAd
-              slot="6355419"
               format="mediumRectangle"
               className="w-full"
             />
 
             {/* 336 x 280 */}
             <GoogleAd
-              slot="6355419"
               format="mediumRectangle"
               className="w-full"
             />
 
             {/* 300 x 600 */}
             <GoogleAd
-              slot="6355419"
               format="largeSkyscraper"
               className="w-full"
             />

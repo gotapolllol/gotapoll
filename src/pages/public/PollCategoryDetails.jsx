@@ -318,7 +318,6 @@ const PollCategoryDetails = () => {
                 className="min-w-0 flex items-center justify-center"
               >
                 <GoogleAd
-                  slot="6355419"
                   format="mediumRectangle"
                   className="w-full"
                 />
