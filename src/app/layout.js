@@ -5,6 +5,8 @@ import "./globals.css";
 import Providers from "@/components/Providers";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import Script from "next/script";
+import config from "@/config/config";
 
 export const metadata = {
   title: "Gotapoll",
@@ -14,7 +16,21 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" data-scroll-behavior="smooth">
+      <head>
+        <meta
+          name="google-adsense-account"
+          content={config.ADSENSEID}
+        />
+      </head>
+
       <body>
+        <Script
+          async
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${config.ADSENSEID}`}
+          crossOrigin="anonymous"
+          strategy="afterInteractive"
+        />
+
         <Providers>
           <div className="min-h-screen bg-slate-50">
             <Header />

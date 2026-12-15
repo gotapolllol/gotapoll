@@ -10,6 +10,8 @@ const config = {
   OTP_EXPIRES_MINUTES: 5,
   EMAIL_USER: process.env.EMAIL_USER || "",
   EMAIL_PASS: process.env.EMAIL_PASS || "",
+  ADSENSEID: process.env.NEXT_PUBLIC_ADSENSE_ID || "",
+  SLOT: process.env.SLOT || "",
 };
 
 export default config;
