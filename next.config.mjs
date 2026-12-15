@@ -4,7 +4,6 @@ const nextConfig = {
   experimental: {
     agentFeedback: true,
   },
-  allowedDevOrigins: ["192.168.1.5"],
   turbopack: {
     rules: {
       "*.css": {

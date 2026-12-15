@@ -102,7 +102,7 @@ const PollDetails = ({ pollId }) => {
     setError("");
 
     try {
-      const reponse = await submitVote(
+      await submitVote(
         poll._id,
         selectedOption,
         fingerprintId,

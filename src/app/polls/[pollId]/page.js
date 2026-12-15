@@ -148,14 +148,14 @@ export default async function PollDetailsPage({ params }) {
 
   return (
     <>
-      {jsonLd && (
+      {/* {jsonLd && (
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
           }}
         />
-      )}
+      )} */}
 
       <PollDetails pollId={pollId} />
     </>
