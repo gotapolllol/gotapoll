@@ -83,11 +83,6 @@ const Footer = () => {
                   About Us
                 </Link>
 
-                <Link href="/contact" className={linkClass}>
-                  <Mail size={15} className="mr-2 inline" />
-                  Contact Us
-                </Link>
-
                 <Link href="/privacy-policy" className={linkClass}>
                   <ShieldCheckIcon size={15} className="mr-2 inline" />
                   Privacy Policy
@@ -159,9 +154,9 @@ const Footer = () => {
           <div>
             <h3 className="mb-4 font-bold text-slate-900">Contact Us</h3>
 
-            <Link href="/about" className={linkClass}>
-              <Info size={15} className="mr-2 inline" />
-              About Us
+            <Link href="/contact" className={linkClass}>
+              <Mail size={15} className="mr-2 inline" />
+              Contact Us
             </Link>
 
             <p className="mt-3 text-sm text-slate-500">
@@ -172,13 +167,59 @@ const Footer = () => {
 
             <div className="flex items-center gap-3">
               <a
-                href="https://www.facebook.com/"
+                href="https://www.facebook.com/profile.php?id=61597582174363"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Facebook"
-                className="rounded-lg border border-slate-200 bg-white p-2 text-slate-600 hover:bg-indigo-50 hover:text-indigo-600"
+                className="rounded-lg border border-slate-200 bg-white p-2 transition hover:bg-blue-50"
               >
-                <Globe size={19} />
+                <img
+                  src="https://cdn.simpleicons.org/facebook/1877F2"
+                  alt="Facebook"
+                  className="h-[19px] w-[19px]"
+                />
+              </a>
+
+              <a
+                href="https://www.instagram.com/gotapoll/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                className="rounded-lg border border-slate-200 bg-white p-2 transition hover:bg-pink-50"
+              >
+                <img
+                  src="https://cdn.simpleicons.org/instagram/E4405F"
+                  alt="Instagram"
+                  className="h-[19px] w-[19px]"
+                />
+              </a>
+
+              <a
+                href="https://x.com/gotapoll"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="X"
+                className="rounded-lg border border-slate-200 bg-white p-2 transition hover:bg-slate-100"
+              >
+                <img
+                  src="https://cdn.simpleicons.org/x/000000"
+                  alt="X"
+                  className="h-[19px] w-[19px]"
+                />
+              </a>
+
+              <a
+                href="https://www.reddit.com/user/gotapoll/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Reddit"
+                className="rounded-lg border border-slate-200 bg-white p-2 transition hover:bg-orange-50"
+              >
+                <img
+                  src="https://cdn.simpleicons.org/reddit/FF4500"
+                  alt="Reddit"
+                  className="h-[19px] w-[19px]"
+                />
               </a>
             </div>
           </div>
@@ -194,10 +235,10 @@ const Footer = () => {
             <p className="text-xs text-slate-500">
               Developed by{" "}
               <a
-                href="mailto:rk.pathu@gmail.com"
+                href="mailto:gotapoll.lol@gmail.com"
                 className="font-semibold text-indigo-600 hover:underline"
               >
-                Parth Patel
+                Gotapoll Team
               </a>
             </p>
           </div>

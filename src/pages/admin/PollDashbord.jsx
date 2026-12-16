@@ -80,6 +80,8 @@ const PollDashbord = () => {
     }
   };
 
+  // console.log(statistics)
+
   useEffect(() => {
     fetchStatistics();
   }, [pollId]);
@@ -204,7 +206,7 @@ const PollDashbord = () => {
                 <Eye size={20} />
               </button>
             )}
-            {!expired && (
+            {!expired && statistics?.poll?.visibility === "public" && statistics?.poll?.isActive && (
               <button
                 onClick={() =>{
                  router.push(`/admin/bulkvote/${pollId}`);
@@ -245,7 +247,7 @@ const PollDashbord = () => {
                 >
                   {poll.isActive && (neverExpires || !expired)
                     ? "Active"
-                    : "Closed"}
+                    : "Inactive"}
                 </span>
 
                 <span className="text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-600">

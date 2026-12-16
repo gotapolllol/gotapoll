@@ -191,7 +191,7 @@ const ManagePolls = () => {
               />
             </div>
 
-            {/* CATEGORY DROPDOWN */}
+            {/* All Statuses DROPDOWN */}
             <select
               value={pagination.isActive}
               onChange={(e) => {
@@ -365,8 +365,8 @@ const ManagePolls = () => {
                             {poll.categoryName || ""}
                           </td>
 
-                          <td className="px-6 py-4 text-sm text-slate-600">
-                            {poll.options || 0} options
+                          <td className="px-6 py-4 text-sm text-slate-600 whitespace-nowrap">
+                            {poll.options || 0} opts
                           </td>
 
                           <td className="px-6 py-4 text-sm text-slate-600">
@@ -425,13 +425,22 @@ const ManagePolls = () => {
                                 <View size={18} />
                               </Link>
 
-                              <Link
-                                href={`/admin/polls/edit/${poll._id}`}
-                                className="rounded-lg p-2 text-blue-600 transition hover:bg-blue-50"
-                                title="Edit Poll"
-                              >
-                                <Pencil size={18} />
-                              </Link>
+                              {!poll.isActive ? (
+                                <span
+                                  className="rounded-lg p-2 text-gray-400 cursor-not-allowed opacity-50"
+                                  title="Cannot edit an active poll"
+                                >
+                                  <Pencil size={18} />
+                                </span>
+                              ) : (
+                                <Link
+                                  href={`/admin/polls/edit/${poll._id}`}
+                                  className="rounded-lg p-2 text-blue-600 transition hover:bg-blue-50"
+                                  title="Edit Poll"
+                                >
+                                  <Pencil size={18} />
+                                </Link>
+                              )}
 
                               <button
                                 onClick={() => handleDelete(poll)}
