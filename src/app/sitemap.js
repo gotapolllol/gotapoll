@@ -4,6 +4,7 @@ import config from "@/config/config";
 import { getActivePolls } from "@/services/poll.service";
 
 export const revalidate = 3600;
+export const dynamic = "force-dynamic";
 const BASE_URL = config.APP_URL;
 
 export default async function sitemap() {
