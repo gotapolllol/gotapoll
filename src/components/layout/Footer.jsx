@@ -15,6 +15,7 @@ import {
   Info,
   Mail,
   Globe,
+  ShieldCheckIcon,
 } from "lucide-react";
 
 import useAuth from "@/hooks/useAuth";
@@ -85,6 +86,11 @@ const Footer = () => {
                 <Link href="/contact" className={linkClass}>
                   <Mail size={15} className="mr-2 inline" />
                   Contact Us
+                </Link>
+
+                <Link href="/privacy-policy" className={linkClass}>
+                  <ShieldCheckIcon size={15} className="mr-2 inline" />
+                  Privacy Policy
                 </Link>
               </div>
             </div>

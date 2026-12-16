@@ -114,9 +114,9 @@ function AddBulkPoll({
 
         return {
           ...item,
-          optionOrder: options.map((opt) => opt.order).join(", "),
-          optionText: options.map((opt) => opt.text).join(", "),
-          optionId: options.map((opt) => opt._id).join(", "),
+          optionOrder: options.map((opt) => opt.order).join(" | "),
+          optionText: options.map((opt) => opt.text).join(" | "),
+          optionId: options.map((opt) => opt._id).join(" | "),
         };
       });
 
@@ -270,7 +270,7 @@ function AddBulkPoll({
 
         [
           "Option Text",
-          "Enter poll option texts separated by commas (e.g. Yes, No, Maybe). Keep the order aligned with Option Order.",
+          "Enter poll option texts separated by commas (e.g. Yes | No | Maybe). Keep the order aligned with Option Order.",
         ],
 
         [
@@ -477,9 +477,9 @@ function AddBulkPoll({
         const optionId = row.getCell("K").value || "";
 
         // Convert cell values into arrays
-        const orders = String(optionOrder).split(", ");
-        const texts = String(optionText).split(", ");
-        const ids = String(optionId).split(", ");
+        const orders = String(optionOrder).split(" | ");
+        const texts = String(optionText).split(" | ");
+        const ids = String(optionId).split(" | ");
 
         // Reconstruct options array
         obj.options = texts

@@ -1,14 +1,10 @@
 //src/pages/public/PollDetails.jsx
 
-
 "use client";
 
 import { useEffect, useState } from "react";
 
-import {
-  useParams,
-  useRouter,
-} from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 
 import Link from "next/link";
 
@@ -23,10 +19,7 @@ import {
   Check,
 } from "lucide-react";
 
-import {
-  getPublicPoll,
-  submitVote,
-} from "@/api/poll.api";
+import { getPublicPoll, submitVote } from "@/api/poll.api";
 
 import useAuth from "@/hooks/useAuth";
 
@@ -53,6 +46,7 @@ const PollDetails = ({ pollId }) => {
   const [error, setError] = useState("");
   const [loginOpen, setLoginOpen] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(false);
 
   const fetchPoll = async () => {
     try {
@@ -170,6 +164,13 @@ const PollDetails = ({ pollId }) => {
   const neverExpires = !poll.expiresAt;
   const expired = !neverExpires && new Date(poll.expiresAt) <= new Date();
 
+  const words = poll.description?.split(/\s+/) || [];
+  const shouldTruncate = words.length > 40;
+
+  const description = isExpanded
+    ? poll.description
+    : words.slice(0, 40).join(" ");
+
   return (
     <>
       <div className="mx-auto max-w-7xl px-5 py-12">
@@ -226,8 +227,18 @@ const PollDetails = ({ pollId }) => {
               <h1 className="text-3xl font-black sm:text-4xl">{poll.title}</h1>
 
               <p className="mt-4 max-w-2xl whitespace-pre-line leading-7 opacity-80">
-                {poll.description}
+                {description}
+                {shouldTruncate && !isExpanded && "..."}
               </p>
+
+              {shouldTruncate && (
+                <button
+                  onClick={() => setIsExpanded(!isExpanded)}
+                  className="mt-2 text-sm font-semibold text-blue-600 hover:underline"
+                >
+                  {isExpanded ? "View Less" : "View More"}
+                </button>
+              )}
 
               <div className="mt-6 flex items-center gap-2 text-xs opacity-75">
                 <Clock size={15} />
@@ -255,10 +266,7 @@ const PollDetails = ({ pollId }) => {
 
             {/* Mobile Advertisement - 970 x 90 */}
             <div className="block md:hidden my-6 w-full overflow-hidden">
-              <GoogleAd
-                format="largeLeaderboard"
-                className="w-full"
-              />
+              <GoogleAd format="largeLeaderboard" className="w-full" />
             </div>
 
             {/* PART 1: Voting Section */}
@@ -417,10 +425,7 @@ const PollDetails = ({ pollId }) => {
 
             {/* Mobile Advertisement - 970 x 90 */}
             <div className="block md:hidden my-6 w-full overflow-hidden">
-              <GoogleAd
-                format="largeLeaderboard"
-                className="w-full"
-              />
+              <GoogleAd format="largeLeaderboard" className="w-full" />
             </div>
 
             {/* PART 2: Results Section */}
@@ -507,7 +512,8 @@ const PollDetails = ({ pollId }) => {
                           opacity: 0.75,
                         }}
                       >
-                        <FormatNumber number={votes} /> {votes === 1 ? "vote" : "votes"}
+                        <FormatNumber number={votes} />{" "}
+                        {votes === 1 ? "vote" : "votes"}
                       </p>
                     </div>
                   );
@@ -531,22 +537,13 @@ const PollDetails = ({ pollId }) => {
 
           <aside className="hidden md:block lg:col-span-3 space-y-6">
             {/* 336 x 280 */}
-            <GoogleAd
-              format="mediumRectangle"
-              className="w-full"
-            />
+            <GoogleAd format="mediumRectangle" className="w-full" />
 
             {/* 336 x 280 */}
-            <GoogleAd
-              format="mediumRectangle"
-              className="w-full"
-            />
+            <GoogleAd format="mediumRectangle" className="w-full" />
 
             {/* 300 x 600 */}
-            <GoogleAd
-              format="largeSkyscraper"
-              className="w-full"
-            />
+            <GoogleAd format="largeSkyscraper" className="w-full" />
           </aside>
         </div>
       </div>
