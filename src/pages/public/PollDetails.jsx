@@ -4,9 +4,7 @@
 
 import { useEffect, useState } from "react";
 
-import { useParams, useRouter } from "next/navigation";
-
-import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 import {
   Clock,
@@ -35,6 +33,7 @@ import FormatNumber from "@/components/poll/FormatNumber";
 import config from "@/config/config";
 
 const PollDetails = ({ pollId }) => {
+  const router = useRouter();
   const { isAuthenticated, user } = useAuth();
   const deviceInfo = getDeviceInfo();
 
@@ -187,13 +186,14 @@ const PollDetails = ({ pollId }) => {
             >
               <div className="mb-8 flex items-center justify-between gap-2">
                 {/* Back Button */}
-                <Link
-                  href="/polls"
+                <button
+                  type="button"
+                  onClick={() => router.back()}
                   className="flex shrink-0 items-center gap-1.5 rounded-full bg-white/20 px-3 py-2 text-xs font-bold transition hover:bg-white/30 sm:gap-2 sm:px-4"
                 >
                   <ArrowLeft size={16} />
                   Back
-                </Link>
+                </button>
 
                 {/* Share and Votes */}
                 <div className="flex items-center gap-2 sm:gap-4">

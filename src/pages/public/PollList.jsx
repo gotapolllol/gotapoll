@@ -23,7 +23,7 @@ const PollList = ({ compact = 2, viewMore = true }) => {
   const fetchPolls = async (page = 1, limit = 2) => {
     try {
       const response = await getActivePolls(page, limit);
-      setPolls([...polls, ...response?.data?.polls] || []);
+      setPolls([...polls, ...response?.data?.category] || []);
       setPagation(response?.data?.pagation);
     } catch {
       setError("Unable to load polls. Please try again.");

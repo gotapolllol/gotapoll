@@ -2,7 +2,7 @@
 
 import api from "./axios";
 
-export const getPolls = (page, limit, search, category, votesort) =>
+export const getPolls = (page, limit, search, category, votesort, isActive) =>
   api.get("/polls", {
     params: {
       page,
@@ -10,6 +10,7 @@ export const getPolls = (page, limit, search, category, votesort) =>
       search,
       category,
       votesort,
+      isActive,
     },
   });
 

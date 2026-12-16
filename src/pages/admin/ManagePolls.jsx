@@ -43,6 +43,7 @@ const ManagePolls = () => {
     currentPage: 1,
     search: "",
     votesort: -1,
+    isActive: "active",
   });
 
   const [showBulkModal, setShowBulkModal] = useState(false);
@@ -53,7 +54,13 @@ const ManagePolls = () => {
   const [selectedPoll, setSelectedPoll] = useState(null);
 
   const fetchPolls = useCallback(
-    async (category = "", page = 1, search = "", votesort = -1) => {
+    async (
+      category = "",
+      page = 1,
+      search = "",
+      votesort = -1,
+      isActive = "active",
+    ) => {
       try {
         setLoading(true);
         setError("");
@@ -64,6 +71,7 @@ const ManagePolls = () => {
           search,
           category,
           votesort,
+          isActive,
         );
 
         setPolls(response?.data?.polls || []);
@@ -114,6 +122,7 @@ const ManagePolls = () => {
       setError(err.response?.data?.message || "Unable to delete poll.");
     }
   };
+
   const handleDeactivate = async () => {
     try {
       await deletePoll(selectedPoll._id);
@@ -184,6 +193,28 @@ const ManagePolls = () => {
 
             {/* CATEGORY DROPDOWN */}
             <select
+              value={category.isActive}
+              onChange={(e) => {
+                fetchPolls(
+                  category.selectedCategory,
+                  1,
+                  "",
+                  -1,
+                  e.target.value,
+                );
+              }}
+              className="rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm font-semibold text-gray-700 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+            >
+              <option value="all">All Statuses</option>
+              <option value="active">Active</option>
+              <option value="inactive">Inactive</option>
+              <option value="Infinite">Infinite</option>
+              <option value="public">Public</option>
+              <option value="private">Private</option>
+            </select>
+
+            {/* CATEGORY DROPDOWN */}
+            <select
               value={category.selectedCategory}
               onChange={(e) => {
                 fetchPolls(e.target.value, 1);
@@ -200,6 +231,7 @@ const ManagePolls = () => {
                 ))}
             </select>
 
+            {/* Refresh */}
             <button
               onClick={() => {
                 fetchPolls();
@@ -403,8 +435,16 @@ const ManagePolls = () => {
 
                               <button
                                 onClick={() => handleDelete(poll)}
-                                className="rounded-lg p-2 text-red-600 transition hover:bg-red-50"
-                                title="Delete Poll"
+                                className={`rounded-lg p-2 transition ${
+                                  !poll.isActive
+                                    ? "text-green-600 hover:bg-green-50"
+                                    : "text-red-600 hover:bg-red-50"
+                                }`}
+                                title={
+                                  poll.isActive
+                                    ? "Active Poll"
+                                    : "Inactive Poll"
+                                }
                               >
                                 <Trash2 size={18} />
                               </button>

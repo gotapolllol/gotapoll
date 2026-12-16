@@ -239,6 +239,69 @@ const getBulkVote = async (pollId, page = 1, limit = 2) => {
           count: "$systemVotes.count",
           optionId: "$systemVotes.optionId",
           createdAt: "$systemVotes.createdAt",
+          pollId: 1,
+        },
+      },
+      // Get poll options
+      {
+        $lookup: {
+          from: "polls",
+          let: { pollId: "$pollId" },
+          pipeline: [
+            {
+              $match: {
+                $expr: {
+                  $eq: ["$_id", "$$pollId"],
+                },
+              },
+            },
+            {
+              $project: {
+                options: 1,
+              },
+            },
+          ],
+          as: "pollData",
+        },
+      },
+      {
+        $unwind: "$pollData",
+      },
+
+      // Find option order
+      {
+        $addFields: {
+          optionOrder: {
+            $let: {
+              vars: {
+                matchedOption: {
+                  $arrayElemAt: [
+                    {
+                      $filter: {
+                        input: "$pollData.options",
+                        as: "option",
+                        cond: {
+                          $eq: ["$$option._id", "$optionId"],
+                        },
+                      },
+                    },
+                    0,
+                  ],
+                },
+              },
+              in: {
+                $ifNull: ["$$matchedOption.order", 0],
+              },
+            },
+          },
+        },
+      },
+
+      // Sort options before grouping
+      {
+        $sort: {
+          voterKey: 1,
+          optionOrder: 1,
         },
       },
       {
@@ -295,6 +358,9 @@ const getBulkVote = async (pollId, page = 1, limit = 2) => {
       },
       {
         $unwind: "$options",
+      },
+      {
+        $sort: { "options.order": 1 },
       },
       {
         $lookup: {

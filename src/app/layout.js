@@ -2,11 +2,12 @@
 
 import "./globals.css";
 
-import Providers from "@/components/Providers";
+
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import Script from "next/script";
 import config from "@/config/config";
+import Providers from "@/components/Providers";
 
 export const metadata = {
   title: "Gotapoll",

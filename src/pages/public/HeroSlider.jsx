@@ -28,6 +28,7 @@ export default function HeroSlider({ setLoginOpen }) {
   const [activeSlide, setActiveSlide] = useState(0);
   const [polls, setPolls] = useState([]);
   const [showAllOptions, setShowAllOptions] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(false);
 
   // Fetch dashboard polls
   useEffect(() => {
@@ -84,6 +85,13 @@ export default function HeroSlider({ setLoginOpen }) {
 
   const totalVotes = poll?.totalVote || 0;
 
+  const words = poll?.description?.split(/\s+/) || [];
+  const shouldTruncate = words.length > 40;
+
+  const description = isExpanded
+    ? poll.description
+    : words.slice(0, 40).join(" ");
+
   return (
     <section
       className="relative -mx-5 overflow-hidden px-5 py-[80px] transition-colors duration-500"
@@ -137,9 +145,19 @@ export default function HeroSlider({ setLoginOpen }) {
                 </h1>
 
                 {/* Description */}
-                <p className="mt-5 max-w-2xl text-base leading-7 opacity-90 sm:text-lg">
-                  {poll.description}
+                <p className="mt-4 max-w-2xl whitespace-pre-line leading-7 opacity-80">
+                  {description}
+                  {shouldTruncate && !isExpanded && "..."}
                 </p>
+
+                {shouldTruncate && (
+                  <button
+                    onClick={() => setIsExpanded(!isExpanded)}
+                    className="mt-2 text-sm font-semibold text-blue-600 hover:underline"
+                  >
+                    {isExpanded ? "View Less" : "View More"}
+                  </button>
+                )}
 
                 {/* Total votes */}
                 <div className="mt-7 flex items-center gap-3">
@@ -170,12 +188,14 @@ export default function HeroSlider({ setLoginOpen }) {
                     />
                   </Link>
 
-                  {!user && <button
-                    onClick={() => setLoginOpen(true)}
-                    className="rounded-xl border border-white/40 bg-black/10 px-7 py-3.5 font-bold backdrop-blur-md transition hover:bg-white/20"
-                  >
-                    Join Gotapoll
-                  </button>}
+                  {!user && (
+                    <button
+                      onClick={() => setLoginOpen(true)}
+                      className="rounded-xl border border-white/40 bg-black/10 px-7 py-3.5 font-bold backdrop-blur-md transition hover:bg-white/20"
+                    >
+                      Join Gotapoll
+                    </button>
+                  )}
                 </div>
               </div>
 
@@ -312,12 +332,14 @@ export default function HeroSlider({ setLoginOpen }) {
                 <ArrowRight size={18} />
               </Link>
 
-              {!user && <button
-                onClick={() => setLoginOpen(true)}
-                className="rounded-xl border border-white/30 px-6 py-3 font-semibold transition hover:bg-white/10"
-              >
-                Join Gotapoll
-              </button>}
+              {!user && (
+                <button
+                  onClick={() => setLoginOpen(true)}
+                  className="rounded-xl border border-white/30 px-6 py-3 font-semibold transition hover:bg-white/10"
+                >
+                  Join Gotapoll
+                </button>
+              )}
             </div>
           </>
         )}

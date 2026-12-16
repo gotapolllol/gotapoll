@@ -43,6 +43,7 @@ const getPolls = async (query, user) => {
   const category = query.category || "";
   const search = query.search || "";
   const votesort = Number(query.votesort) || -1;
+  const isActive = query.isActive;
 
   const skip = (page - 1) * limit;
 
@@ -60,6 +61,20 @@ const getPolls = async (query, user) => {
       { description: { $regex: search.trim(), $options: "i" } },
     ];
   }
+
+  if (isActive !== "all") {
+    if (isActive === "active" || isActive === "inactive") {
+      matchQuery.isActive = isActive === "active" ? true : false;
+    } else if (isActive === "public" || isActive === "private") {
+      matchQuery.visibility = isActive;
+      matchQuery.isActive = true;
+    } else if (isActive === "Infinite") {
+      matchQuery.expiresAt = null;
+      matchQuery.isActive = true;
+    }
+  }
+
+  console.log(matchQuery)
 
   const [polls, totalPolls] = await Promise.all([
     Poll.aggregate([
@@ -86,7 +101,24 @@ const getPolls = async (query, user) => {
       {
         $project: {
           title: 1,
-          description: 1,
+          description: {
+            $reduce: {
+              input: {
+                $slice: [
+                  { $split: [{ $ifNull: ["$description", ""] }, " "] },
+                  15,
+                ],
+              },
+              initialValue: "",
+              in: {
+                $concat: [
+                  "$$value",
+                  { $cond: [{ $eq: ["$$value", ""] }, "", " "] },
+                  "$$this",
+                ],
+              },
+            },
+          },
           expiresAt: 1,
           visibility: 1,
           isActive: 1,
@@ -231,37 +263,44 @@ const getPublicPoll = async (pollId, fingerprintId, ipAddress, platform) => {
     {
       $addFields: {
         options: {
-          $map: {
-            input: "$options",
-            as: "option",
-            in: {
-              $mergeObjects: [
-                "$$option",
-                {
-                  totalVotes: {
-                    $ifNull: [
-                      {
-                        $first: {
-                          $map: {
-                            input: {
-                              $filter: {
-                                input: "$voteCounts",
-                                as: "v",
-                                cond: {
-                                  $eq: ["$$v._id", "$$option._id"],
+          $sortArray: {
+            input: {
+              $map: {
+                input: "$options",
+                as: "option",
+                in: {
+                  $mergeObjects: [
+                    "$$option",
+                    {
+                      totalVotes: {
+                        $ifNull: [
+                          {
+                            $first: {
+                              $map: {
+                                input: {
+                                  $filter: {
+                                    input: "$voteCounts",
+                                    as: "v",
+                                    cond: {
+                                      $eq: ["$$v._id", "$$option._id"],
+                                    },
+                                  },
                                 },
+                                as: "v",
+                                in: "$$v.totalVotes",
                               },
                             },
-                            as: "v",
-                            in: "$$v.totalVotes",
                           },
-                        },
+                          0,
+                        ],
                       },
-                      0,
-                    ],
-                  },
+                    },
+                  ],
                 },
-              ],
+              },
+            },
+            sortBy: {
+              order: 1,
             },
           },
         },
@@ -545,7 +584,7 @@ const getActivePolls = async (query = {}) => {
   limit = Math.max(1, Number(limit) || 2);
   const skip = (page - 1) * limit;
 
-  const [polls, totalPage] = await Promise.all([
+  const [category, totalPage] = await Promise.all([
     Category.aggregate([
       // Get only active categories
       {
@@ -619,7 +658,24 @@ const getActivePolls = async (query = {}) => {
               $project: {
                 _id: 1,
                 title: 1,
-                description: 1,
+                description: {
+                  $reduce: {
+                    input: {
+                      $slice: [
+                        { $split: [{ $ifNull: ["$description", ""] }, " "] },
+                        30,
+                      ],
+                    },
+                    initialValue: "",
+                    in: {
+                      $concat: [
+                        "$$value",
+                        { $cond: [{ $eq: ["$$value", ""] }, "", " "] },
+                        "$$this",
+                      ],
+                    },
+                  },
+                },
                 fontColor: 1,
                 bgColor: 1,
                 options: 1,
@@ -649,7 +705,6 @@ const getActivePolls = async (query = {}) => {
       {
         $project: {
           name: 1,
-          description: 1,
           polls: 1,
         },
       },
@@ -697,7 +752,7 @@ const getActivePolls = async (query = {}) => {
   //console.log(polls[0]);
   const totalRecords = totalPage[0]?.total || 0;
   return {
-    polls: polls,
+    category: category,
     pagation: {
       totalRecords,
       totalPage: Math.ceil(totalRecords / limit),
@@ -899,39 +954,44 @@ const getDashboardPolls = async () => {
           },
 
           options: {
-            $map: {
-              input: "$options",
-              as: "option",
-              in: {
-                _id: "$$option._id",
-                text: "$$option.text",
-                image: "$$option.image",
-                order: "$$option.order",
+            $sortArray: {
+              input: {
+                $map: {
+                  input: "$options",
+                  as: "option",
+                  in: {
+                    _id: "$$option._id",
+                    text: "$$option.text",
+                    image: "$$option.image",
+                    order: "$$option.order",
 
-                voteCount: {
-                  $let: {
-                    vars: {
-                      matchedVote: {
-                        $arrayElemAt: [
-                          {
-                            $filter: {
-                              input: "$voteCounts",
-                              as: "vote",
-                              cond: {
-                                $eq: ["$$vote.optionId", "$$option._id"],
+                    voteCount: {
+                      $let: {
+                        vars: {
+                          matchedVote: {
+                            $arrayElemAt: [
+                              {
+                                $filter: {
+                                  input: "$voteCounts",
+                                  as: "vote",
+                                  cond: {
+                                    $eq: ["$$vote.optionId", "$$option._id"],
+                                  },
+                                },
                               },
-                            },
+                              0,
+                            ],
                           },
-                          0,
-                        ],
+                        },
+                        in: {
+                          $ifNull: ["$$matchedVote.count", 0],
+                        },
                       },
-                    },
-                    in: {
-                      $ifNull: ["$$matchedVote.count", 0],
                     },
                   },
                 },
               },
+              sortBy: { order: 1 },
             },
           },
         },

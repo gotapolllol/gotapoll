@@ -93,7 +93,7 @@ const CreatePoll = () => {
     };
 
     fetchPoll();
-  }, [pollId, isEdit,]);
+  }, [pollId, isEdit]);
 
   //console.log(form);
 
@@ -164,12 +164,35 @@ const CreatePoll = () => {
       return;
     }
 
+    // console.log(form.options);
+
+    const optionsOrder = form.options.map((option, index) =>
+      Number(option.order ?? index + 1),
+    );
+
+    const hasDuplicateOrders =
+      new Set(optionsOrder).size !== optionsOrder.length;
+
+    const hasInvalidOrders = optionsOrder.some(
+      (order) => !Number.isInteger(order) || order < 1,
+    );
+
+    if (hasDuplicateOrders || hasInvalidOrders) {
+      setError("Duplicate option orders are not allowed");
+      return;
+    }
+
+    // console.log(hasDuplicateOrders);
+    // console.log(optionsOrder);
+
+    // return;
+
     // Prepare payload
     const payload = {
       ...form,
       options: form.options.map((option, index) => ({
         ...(isEdit && option._id ? { _id: option._id } : {}),
-        order: index + 1,
+        order: option.order,
         text: option.text.trim(),
         image: option.image || "",
       })),
@@ -195,15 +218,13 @@ const CreatePoll = () => {
   };
 
   const formatDateTimeLocal = (date) => {
-  if (!date) return "";
+    if (!date) return "";
 
-  const d = new Date(date);
-  const offset = d.getTimezoneOffset();
+    const d = new Date(date);
+    const offset = d.getTimezoneOffset();
 
-  return new Date(d.getTime() - offset * 60000)
-    .toISOString()
-    .slice(0, 16);
-};
+    return new Date(d.getTime() - offset * 60000).toISOString().slice(0, 16);
+  };
 
   if (loading) {
     return <div className="p-20 text-center">Loading poll...</div>;
@@ -339,7 +360,24 @@ const CreatePoll = () => {
 
             <div className="space-y-3">
               {form.options.map((option, index) => (
-                <div key={option.order} className="flex gap-2">
+                <div key={option._id || index} className="flex gap-2">
+                  {/* Option Order */}
+                  <input
+                    type="number"
+                    min="1"
+                    value={option.order ?? index + 1}
+                    onChange={(e) =>
+                      handleOptionChange(
+                        index,
+                        "order",
+                        e.target.value === "" ? "" : Number(e.target.value),
+                      )
+                    }
+                    placeholder="#"
+                    className="h-12 w-12 shrink-0 rounded-lg border border-slate-200 text-center outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                  />
+
+                  {/* Option Text */}
                   <input
                     value={option.text}
                     onChange={(e) =>
@@ -348,9 +386,10 @@ const CreatePoll = () => {
                     required
                     maxLength={100}
                     placeholder={`Option ${index + 1}`}
-                    className="flex-1 rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-indigo-500"
+                    className="flex-1 min-w-0 rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-indigo-500"
                   />
 
+                  {/* Remove Option */}
                   <button
                     type="button"
                     onClick={() => removeOption(index)}
@@ -378,7 +417,9 @@ const CreatePoll = () => {
                 onChange={(e) => {
                   setForm((prev) => ({
                     ...prev,
-                    expiresAt: e.target.checked ? null : formatDateTimeLocal(new Date()),
+                    expiresAt: e.target.checked
+                      ? null
+                      : formatDateTimeLocal(new Date()),
                   }));
                 }}
                 className="h-4 w-4 rounded accent-indigo-600"
@@ -558,7 +599,7 @@ const CreatePoll = () => {
             <div className="mt-7 space-y-3">
               {form.options.map((option, index) => (
                 <div
-                  key={option.order}
+                  key={option._id || `option-${index}`}
                   className="rounded-xl border border-white/20 bg-white/10 p-4"
                 >
                   {option.text || `Option ${index + 1}`}
