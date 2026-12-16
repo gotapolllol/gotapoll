@@ -74,7 +74,7 @@ const getPolls = async (query, user) => {
     }
   }
 
-  console.log(matchQuery)
+  // console.log(matchQuery)
 
   const [polls, totalPolls] = await Promise.all([
     Poll.aggregate([
@@ -157,6 +157,7 @@ const getPolls = async (query, user) => {
       totalPages: Math.ceil(totalPolls / limit),
       limit,
       votesort: Number(votesort),
+      isActive: isActive,
     },
   };
 };
@@ -554,11 +555,29 @@ const updatePoll = async (pollId, data) => {
   if (poll) {
     const voteId = await Vote.findOne({
       pollId: poll._id,
-    });
+    }).select("systemVotes votes");
     if (!voteId) {
       await Vote.create({
         pollId: poll._id,
       });
+    } else if (Array.isArray(data.options)) {
+      const validOptionIds = data.options
+        .filter((option) => option._id)
+        .map((option) => new mongoose.Types.ObjectId(option._id));
+        console.log(validOptionIds)
+      await Vote.updateOne(
+        { _id: voteId._id },
+        {
+          $pull: {
+            votes: {
+              optionId: { $nin: validOptionIds },
+            },
+            systemVotes: {
+              optionId: { $nin: validOptionIds },
+            },
+          },
+        },
+      );
     }
   }
 

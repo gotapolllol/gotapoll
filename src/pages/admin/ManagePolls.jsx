@@ -193,7 +193,7 @@ const ManagePolls = () => {
 
             {/* CATEGORY DROPDOWN */}
             <select
-              value={category.isActive}
+              value={pagination.isActive}
               onChange={(e) => {
                 fetchPolls(
                   category.selectedCategory,
