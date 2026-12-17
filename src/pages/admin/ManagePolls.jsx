@@ -22,6 +22,7 @@ import {
   ShieldCheck,
   X,
   UserX,
+  ChartNoAxesCombined,
 } from "lucide-react";
 
 import AddBulkPoll from "./AddBulkPoll";
@@ -34,7 +35,7 @@ const ManagePolls = () => {
   const [error, setError] = useState("");
 
   const [page, setPage] = useState(1);
-  const [limit, setLimit] = useState(10);
+  const [limit, setLimit] = useState(5);
   const [search, setSearch] = useState("");
 
   const [pagination, setPagination] = useState({
@@ -100,7 +101,7 @@ const ManagePolls = () => {
   };
 
   useEffect(() => {
-    fetchPolls(category?.selectedCategory || "", page);
+    fetchPolls("", page);
   }, [page, limit]);
 
   useEffect(() => {
@@ -108,11 +109,13 @@ const ManagePolls = () => {
   }, []);
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      fetchPolls(category?.selectedCategory || "", 1, search);
-    }, 500);
+    if (search !== "") {
+      const timer = setTimeout(() => {
+        fetchPolls(category?.selectedCategory || "", 1, search);
+      }, 500);
 
-    return () => clearTimeout(timer);
+      return () => clearTimeout(timer);
+    }
   }, [search]);
 
   const handleDelete = async (data) => {
@@ -349,13 +352,20 @@ const ManagePolls = () => {
                           className="transition hover:bg-slate-50"
                         >
                           <td className="px-6 py-4">
-                            <p className="font-semibold text-slate-800">
-                              {poll.title}
-                            </p>
-
-                            <p className="mt-1 max-w-xs truncate text-xs text-slate-400">
-                              {poll.description}
-                            </p>
+                            <Link
+                              href={`/admin/polls/edit/${poll._id}`}
+                              onClick={(e) =>
+                                !poll.isActive && e.preventDefault()
+                              }
+                              className={`block ${poll.isActive ? "group" : "cursor-not-allowed opacity-50"}`}
+                            >
+                              <p className="font-semibold text-slate-800 group-hover:text-blue-600">
+                                {poll.title}
+                              </p>
+                              <p className="mt-1 max-w-xs truncate text-xs text-slate-400 group-hover:text-blue-500">
+                                {poll.description}
+                              </p>
+                            </Link>
                           </td>
 
                           <td className="px-6 py-4 text-sm text-slate-600">
@@ -417,12 +427,21 @@ const ManagePolls = () => {
 
                           <td className="px-6 py-4">
                             <div className="flex justify-end gap-3">
+                              {/* Preview Poll */}
+                              <Link
+                                href={`/polls/${poll._id}`}
+                                target="_blank"
+                                className="rounded-lg p-2 text-gray-700 transition hover:bg-gray-100"
+                                title="Preview Poll"
+                              >
+                                <Eye size={18} />
+                              </Link>
                               <Link
                                 href={`/admin/polls/${poll._id}`}
                                 className="rounded-lg p-2 text-blue-600 transition hover:bg-blue-50"
-                                title="View Poll"
+                                title="View Poll Statistics"
                               >
-                                <View size={18} />
+                                <ChartNoAxesCombined size={18} />
                               </Link>
 
                               {!poll.isActive ? (

@@ -1,41 +1,34 @@
 //src/api/axios.js
 
 
+
+import config from "@/config/config";
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: `${process.env.API_URL || ""}/api`,
+  baseURL: `${config.APP_URL || ""}/api`,
   headers: {
     "Content-Type": "application/json",
   },
+  withCredentials: true,
 });
 
-// Attach JWT token
-api.interceptors.request.use(
-  (config) => {
-    if (typeof window !== "undefined") {
-      const token = localStorage.getItem("token");
-
-      if (token) {
-        config.headers.Authorization = `Bearer ${token}`;
-      }
-    }
-
-    return config;
-  },
-  (error) => Promise.reject(error),
-);
-
-// Handle unauthorized response
+// Handle unauthorized responses
 api.interceptors.response.use(
   (response) => response?.data,
   (error) => {
-    if (error.response?.status === 401 && typeof window !== "undefined") {
-      window.dispatchEvent(new Event("auth:unauthorized"));
+    if (
+      error.response?.status === 401 &&
+      typeof window !== "undefined"
+    ) {
+      window.dispatchEvent(
+        new Event("auth:unauthorized")
+      );
     }
 
     return Promise.reject(error);
-  },
+  }
 );
 
 export default api;
+

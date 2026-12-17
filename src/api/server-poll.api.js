@@ -60,3 +60,32 @@ export async function getDashboardPollsServer() {
     return [];
   }
 }
+// Get categories wise polls
+export async function getCategoriesWisePollsServer() {
+  try {
+    const result = await serverFetch("/polls/active");
+
+    return result?.data || [];
+
+  } catch (error) {
+    console.error("categories wise polls fetch error:", error.message);
+    return [];
+  }
+}
+
+// Get categories polls
+export async function getCategoriesPollsServer(categoryId) {
+  try {
+    if (!categoryId) return null;
+
+    const result = await serverFetch(
+      `/polls/active-category?categoryId=${encodeURIComponent(categoryId)}`
+    );
+
+    return result?.data || [];
+
+  } catch (error) {
+    console.error("Categories polls fetch error:", error.message);
+    return [];
+  }
+}

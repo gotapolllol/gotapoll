@@ -4,10 +4,7 @@
 
 import { useEffect, useState } from "react";
 
-import {
-  ShieldCheck,
-  Clock,
-} from "lucide-react";
+import { ShieldCheck, Clock } from "lucide-react";
 import { getUserProfile, requestAdminAccess } from "@/api/user.api";
 
 const Profile = () => {
@@ -85,7 +82,7 @@ const Profile = () => {
           </div>
 
           <div className="mt-8 border-t border-slate-200 pt-6">
-            {(user?.role === "administrator" || user?.role === "admin") ? (
+            {user?.role === "administrator" || user?.role === "admin" ? (
               <div className="rounded-xl bg-emerald-50 p-4 text-sm font-medium text-emerald-700">
                 <ShieldCheck size={18} className="mr-2 inline" />
                 You already have Admin access.
@@ -109,8 +106,9 @@ const Profile = () => {
                 </h3>
 
                 <p className="mt-2 text-sm leading-6 text-slate-600">
-                  Request administrator access to unlock additional permissions
-                  and manage the platform.
+                  Request administrator access to unlock poll creation
+                  permissions. Once your request is approved, you will be able
+                  to create and manage your own polls on the platform.
                 </p>
 
                 <button
@@ -132,6 +130,5 @@ const Profile = () => {
     </div>
   );
 };
-
 
 export default Profile;

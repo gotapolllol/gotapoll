@@ -15,3 +15,9 @@ export const verifyOtp = async (data) => {
 
   return response;
 };
+
+// Verify OTP
+export const logoutAPI = async () => {
+  const response = await api.post("/auth/logout");
+  return response;
+};

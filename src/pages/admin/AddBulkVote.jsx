@@ -188,7 +188,14 @@ const AddBulkVote = () => {
     }
   };
 
-  if (!optionStats?.length) {
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center gap-2 py-10 text-sm text-slate-500">
+        <span className="h-4 w-4 animate-spin rounded-full border-2 border-slate-300 border-t-blue-500"></span>
+        Loading poll options details...
+      </div>
+    );
+  } else if (!optionStats?.length) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center p-6">
         <h2 className="text-xl font-bold text-slate-800">

@@ -29,7 +29,7 @@ const ProtectedRoute = ({ children }) => {
         isOpen={loginOpen}
         onClose={() => {
           setLoginOpen(false);
-          router.push("/polls");
+          router.push("/");
         }}
       />
     );

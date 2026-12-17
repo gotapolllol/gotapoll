@@ -2,15 +2,10 @@
 
 "use client";
 
-import {
-  createContext,
-  useCallback,
-  useEffect,
-  useState,
-} from "react";
+import { createContext, useCallback, useEffect, useState } from "react";
 
-import api from "@/api/axios";
-import { verifyOtp as verifyOtpApi } from "@/api/auth.api";
+import { logoutAPI, verifyOtp as verifyOtpApi } from "@/api/auth.api";
+import { getUserProfile } from "@/api/user.api";
 
 export const AuthContext = createContext(null);
 
@@ -18,28 +13,14 @@ export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  // Fetch logged-in user
+  // Fetch logged-in user using HTTP-only cookie
   const fetchUser = useCallback(async () => {
-    const currentToken = localStorage.getItem("token");
-
-    if (!currentToken) {
-      setUser(null);
-      setLoading(false);
-      return;
-    }
-
     try {
-      const response = await api.get("/users/profile");
+      const response = await getUserProfile();
 
       setUser(response.data);
-
-      localStorage.setItem(
-        "user",
-        JSON.stringify(response.data)
-      );
+      localStorage.setItem("user", JSON.stringify(response.data))
     } catch (error) {
-      localStorage.removeItem("token");
-      localStorage.removeItem("user");
       setUser(null);
     } finally {
       setLoading(false);
@@ -54,21 +35,13 @@ export const AuthProvider = ({ children }) => {
   // Handle unauthorized API responses
   useEffect(() => {
     const handleUnauthorized = () => {
-      localStorage.removeItem("token");
-      localStorage.removeItem("user");
       setUser(null);
     };
 
-    window.addEventListener(
-      "auth:unauthorized",
-      handleUnauthorized
-    );
+    window.addEventListener("auth:unauthorized", handleUnauthorized);
 
     return () => {
-      window.removeEventListener(
-        "auth:unauthorized",
-        handleUnauthorized
-      );
+      window.removeEventListener("auth:unauthorized", handleUnauthorized);
     };
   }, []);
 
@@ -79,52 +52,41 @@ export const AuthProvider = ({ children }) => {
       otp,
     });
 
-    const {
-      token: newToken,
-      user: userData,
-    } = response.data;
+    const userData = response.data.user;
 
-    //console.log(response)
-    //console.log(newToken)
-    //console.log(userData)
-
-    localStorage.setItem("token", newToken);
-
-    localStorage.setItem(
-      "user",
-      JSON.stringify(userData)
-    );
-
+    // Backend sets HTTP-only authentication cookie
     setUser(userData);
+    localStorage.setItem("user", JSON.stringify(userData))
 
     return userData;
   };
 
   // Logout
-  const logout = () => {
-    localStorage.removeItem("token");
-    localStorage.removeItem("user");
-
-    setUser(null);
-
-    window.location.assign("/");
+  const logout = async () => {
+    try {
+      await logoutAPI();
+    } catch (error) {
+      console.error("Logout error:", error);
+    } finally {
+      localStorage.removeItem("user");
+      setUser(null);
+      window.location.assign("/");
+    }
   };
 
-  const isAdmin = [
-    "admin",
-    "administrator",
-  ].includes(user?.role);
+  const role = user?.role?.toLowerCase();
 
-  const isadministrator =
-    user?.role === "administrator";
+  const isAdmin = role === "admin";
 
-    if (loading) {
-  return (
-    <div className="flex min-h-screen items-center justify-center">
-      <div className="h-10 w-10 animate-spin rounded-full border-4 border-gray-300 border-t-blue-600" />
-    </div>
-  );
-}
+  const isadministrator = ["admin", "administrator"].includes(role);
+
+  if (loading) {
+    return (
+      <div className="flex min-h-screen items-center justify-center">
+        <div className="h-10 w-10 animate-spin rounded-full border-4 border-gray-300 border-t-blue-600" />
+      </div>
+    );
+  }
 
   return (
     <AuthContext.Provider

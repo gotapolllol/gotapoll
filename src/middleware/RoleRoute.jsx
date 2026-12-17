@@ -21,7 +21,7 @@ const RoleRoute = ({ allowedRoles, children }) => {
 
   useEffect(() => {
     if (!loading && user && !hasAccess) {
-      router.replace("/polls");
+      router.replace("/");
     }
   }, [loading, user, hasAccess, router]);
 
@@ -39,7 +39,7 @@ const RoleRoute = ({ allowedRoles, children }) => {
         isOpen={loginOpen}
         onClose={() => {
           setLoginOpen(false);
-          router.push("/polls");
+          router.push("/");
         }}
       />
     );

@@ -16,6 +16,7 @@ import {
   Mail,
   Globe,
   ShieldCheckIcon,
+  ClipboardPlus,
 } from "lucide-react";
 
 import useAuth from "@/hooks/useAuth";
@@ -82,6 +83,13 @@ const Footer = () => {
                   <Info size={15} className="mr-2 inline" />
                   About Us
                 </Link>
+
+                {user && user.role === "user" && (
+                  <Link href="/profile" className={linkClass}>
+                    <ClipboardPlus size={15} className="mr-2 inline" />
+                    Create Poll
+                  </Link>
+                )}
 
                 <Link href="/privacy-policy" className={linkClass}>
                   <ShieldCheckIcon size={15} className="mr-2 inline" />
