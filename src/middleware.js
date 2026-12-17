@@ -9,9 +9,9 @@ export function middleware(request) {
   const token = request.cookies.get("token")?.value;
   const role = request.cookies.get("role")?.value?.toLowerCase();
 
-  console.log(token);
-  console.log(role);
-  console.log(pathname);
+  // console.log(token);
+  // console.log(role);
+  // console.log(pathname);
 
   // Admin routes: admin and administrator can access
   if (pathname.startsWith("/admin")) {
