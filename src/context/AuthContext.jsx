@@ -16,10 +16,13 @@ export const AuthProvider = ({ children }) => {
   // Fetch logged-in user using HTTP-only cookie
   const fetchUser = useCallback(async () => {
     try {
-      const response = await getUserProfile();
+      const rawData = JSON.parse(localStorage.getItem("user"));
+      if (rawData._id) {
+        const response = await getUserProfile();
 
-      setUser(response.data);
-      localStorage.setItem("user", JSON.stringify(response.data))
+        setUser(response.data);
+        localStorage.setItem("user", JSON.stringify(response.data));
+      }
     } catch (error) {
       setUser(null);
     } finally {
@@ -56,7 +59,7 @@ export const AuthProvider = ({ children }) => {
 
     // Backend sets HTTP-only authentication cookie
     setUser(userData);
-    localStorage.setItem("user", JSON.stringify(userData))
+    localStorage.setItem("user", JSON.stringify(userData));
 
     return userData;
   };
