@@ -15,67 +15,103 @@ async function fetchCategoriesPolls() {
   }
 }
 
+
 export async function generateMetadata() {
   const categoriesData = await fetchCategoriesPolls();
 
-  // Extract category names
-  const categories = categoriesData?.category
-    .map((category) => category.name)
-    .filter(Boolean);
+  // Extract categories
+  const categories = (categoriesData || [])
+    .filter((category) => category?.name);
 
-  // Extract all poll titles
-  const pollTitles = categoriesData?.category
-    .flatMap((category) => category.polls || [])
-    .map((poll) => poll.title)
-    .filter(Boolean);
+  const categoryNames = [
+    ...new Set(categories.map((category) => category.name)),
+  ];
 
-  const totalPolls = pollTitles.length;
+  const categoryText = categoryNames.join(", ");
 
-  const categoryText = categories.slice(0, 4).join(", ");
+  // Extract all polls
+  const allPolls = categories.flatMap(
+    (category) => category.polls || []
+  );
+
+  // Total polls
+  const totalPolls = allPolls.length;
+
+  // Extract all SEO keywords
+  const pollKeywords = allPolls.flatMap(
+    (poll) => poll.seoKeywords || []
+  );
+
+  // Remove duplicate keywords
+  const uniquePollKeywords = [
+    ...new Set(
+      pollKeywords
+        .filter(Boolean)
+        .map((keyword) => keyword.trim())
+        .filter(Boolean)
+    ),
+  ];
+
+  // Category keywords
+  const categoryKeywords = categoryNames.map(
+    (category) => `${category.toLowerCase()} polls`
+  );
 
   // SEO Title
-  const title = "Trending Public Polls & Online Voting | Gotapoll";
+const title = categoryNames.length
+  ? `Trending ${categoryText} Polls & Online Voting | Gotapoll`
+  : "Trending Public Polls & Online Voting | Gotapoll";
 
   // SEO Description
-  const description = totalPolls
-    ? `Explore ${totalPolls}+ trending public polls on Gotapoll. Vote online, share your opinions and discover what people think about ${categoryText || "popular topics"}.`
-    : "Explore trending public polls on Gotapoll. Vote online, share your opinions and discover what people think about popular topics.";
+  const description =
+    `Explore ${totalPolls} trending public polls on Gotapoll. Vote online, share your opinions and discover what people think about entertainment, technology, politics and more.`;
 
   const seoDescription = description.slice(0, 160).trim();
 
   // Canonical URL
-  const canonical = `${config.APP_URL.replace(/\/$/, "")}/polls`;
+  const canonical =
+    `${config.APP_URL.replace(/\/$/, "")}/polls`;
 
-  // Dynamic category keywords
-  const categoryKeywords = categories.map(
-    (category) => `${category.toLowerCase()} polls`
-  );
+  // Main SEO keywords
+  const mainKeywords = [
+    "Gotapoll",
+    "trending polls",
+    "online polls",
+    "public polls",
+    "free online polls",
+    "popular polls",
+    "vote online",
+    "online voting platform",
+    "public voting website",
+    "free polling website",
+    "free online voting system",
+    "public opinion polls",
+    "community polls",
+    "latest polls",
+    "live polls",
+    "online poll website",
+    "people's opinion",
+    "share your opinion",
+    "trending public polls",
+    "online opinion polls",
+    "vote on trending topics",
+    "daily polls",
+    "current public opinion",
+  ];
+
+  // Combine all keywords
+  const keywords = [
+    ...new Set([
+      ...mainKeywords,
+      ...categoryKeywords,
+      ...uniquePollKeywords,
+    ]),
+  ];
 
   return {
     title,
     description: seoDescription,
-
-    keywords: [
-      "Gotapoll",
-      "trending polls",
-      "online polls",
-      "public polls",
-      "free online polls",
-      "popular polls",
-      "vote online",
-      "online voting platform",
-      "public voting website",
-      "free polling website",
-      "free online voting system",
-      "public opinion polls",
-      "community polls",
-      "latest polls",
-      "live polls",
-      "online poll website",
-      "people's opinion",
-      "share your opinion",
-      ...categoryKeywords,
-    ],
+    keywords,
 
     alternates: {
       canonical,
@@ -102,6 +138,7 @@ export async function generateMetadata() {
     },
   };
 }
+
 
 export default function PollsPage() {
   return (

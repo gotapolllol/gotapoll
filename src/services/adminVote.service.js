@@ -685,6 +685,41 @@ const bulkPolluploadService = async (categoryid, data, user) => {
   }
 };
 
+// GET SEO KEYWORDS
+const getSeoKeywords = async (pollId) => {
+  const poll = await Poll.findById(pollId).select("seoKeywords");
+
+  if (!poll) {
+    throw new Error("Poll not found");
+  }
+
+  return {
+    pollName: poll.pollName,
+    seoKeywords: poll.seoKeywords || [],
+  };
+};
+
+// UPDATE SEO KEYWORDS
+export const updateSeoKeywords = async (pollId, seoKeywords) => {
+  const poll = await Poll.findOneAndUpdate(
+    { _id: pollId },
+    {
+      $set: {
+        seoKeywords: seoKeywords,
+      },
+    },
+    {
+      returnDocument: "after",
+      runValidators: true,
+    }
+  ).select("title seoKeywords");
+
+  if (!poll) {
+    throw new Error("Poll not found");
+  }
+  return poll;
+};
+
 export {
   getPollVoteStatistics,
   getBulkVote,
@@ -692,4 +727,6 @@ export {
   deleteBulkVote,
   bulkPolldonwloadService,
   bulkPolluploadService,
+  getSeoKeywords,
+  updateSeoKeywords,
 };

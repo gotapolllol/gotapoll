@@ -69,7 +69,7 @@ const BuyVote = () => {
       );
       const responseData = response.data;
 
-      //   //console.log(responseData);
+      //console.log(responseData);
 
       setRemainingVotes(Number(responseData?.limitSystemVotes ?? null));
       if (responseData.request.messages.length === 0) {
@@ -166,7 +166,7 @@ const BuyVote = () => {
       </div>
     );
   }
-  //   //console.log(pagination.page < pagination.totalPages);
+  //console.log(pagination.page < pagination.totalPages);
 
   // No remaining system votes: show admin chat
   return (

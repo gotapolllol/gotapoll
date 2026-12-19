@@ -71,6 +71,8 @@ const getPolls = async (query, user) => {
     } else if (isActive === "Infinite") {
       matchQuery.expiresAt = null;
       matchQuery.isActive = true;
+    } else if (isActive === "latest") {
+      matchQuery.isActive = true;
     }
   }
 
@@ -81,7 +83,6 @@ const getPolls = async (query, user) => {
       {
         $match: matchQuery,
       },
-
       {
         $lookup: {
           from: "categories",
@@ -122,6 +123,7 @@ const getPolls = async (query, user) => {
           expiresAt: 1,
           visibility: 1,
           isActive: 1,
+          createdAt:1,
           categoryName: { $arrayElemAt: ["$category.name", 0] },
           options: { $size: { $ifNull: ["$options", []] } },
           votes: {
@@ -132,7 +134,9 @@ const getPolls = async (query, user) => {
         },
       },
       {
-        $sort: { createdAt: -1, votes: votesort },
+        $sort: {
+          ...(isActive === "latest" ? { createdAt: -1 } : { votes: votesort }),
+        },
       },
       {
         $skip: skip,
@@ -564,7 +568,7 @@ const updatePoll = async (pollId, data) => {
       const validOptionIds = data.options
         .filter((option) => option._id)
         .map((option) => new mongoose.Types.ObjectId(option._id));
-        console.log(validOptionIds)
+      // console.log(validOptionIds)
       await Vote.updateOne(
         { _id: voteId._id },
         {

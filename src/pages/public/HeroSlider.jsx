@@ -124,9 +124,10 @@ export default function HeroSlider({ setLoginOpen }) {
 
         {isApiSlide ? (
           <>
-            <div className="grid w-full items-center gap-10 lg:grid-cols-12 lg:gap-12">
+            <div className="grid grid-cols-1 lg:grid-cols-12 items-start gap-8 lg:gap-12">
+              
               {/* LEFT SIDE - Poll Information */}
-              <div className="lg:col-span-7">
+              <div className="col-span-1 lg:col-span-7 w-full min-w-0">
                 {/* Category badge */}
                 <div className="mb-6 flex flex-wrap items-center gap-3">
                   <span className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-black/10 px-4 py-2 text-sm font-semibold backdrop-blur-md">
@@ -199,16 +200,19 @@ export default function HeroSlider({ setLoginOpen }) {
                 </div>
               </div>
 
-              {/* RIGHT SIDE - Poll Options */}
-              <div className="lg:col-span-5">
-                <div className="mb-4 flex items-center justify-between">
+              {/* RIGHT SIDE - Poll Results */}
+              {/* Hidden on mobile, visible on desktop */}
+              <div className="hidden lg:block lg:col-span-5 w-full min-w-0">
+                {/* Poll Results Header */}
+                <div className="mb-4 flex items-center justify-between gap-3">
                   <h3 className="text-lg font-bold">Poll Results</h3>
 
-                  <span className="rounded-full bg-white/20 px-3 py-1 text-xs font-semibold">
+                  <span className="shrink-0 rounded-full bg-white/20 px-3 py-1 text-xs font-semibold">
                     {poll.options?.length || 0} Options
                   </span>
                 </div>
 
+                {/* Poll Options */}
                 <div className="space-y-4">
                   {(showAllOptions
                     ? poll.options
@@ -224,7 +228,7 @@ export default function HeroSlider({ setLoginOpen }) {
                     return (
                       <div
                         key={option._id}
-                        className="relative overflow-hidden rounded-2xl border border-white/30 bg-black/10 p-5 shadow-lg backdrop-blur-md transition duration-300 hover:-translate-y-1 hover:bg-black/20"
+                        className="relative overflow-hidden rounded-2xl border border-white/30 bg-black/10 p-4 sm:p-5 shadow-lg backdrop-blur-md transition duration-300 hover:-translate-y-1 hover:bg-black/20"
                       >
                         <div
                           className="absolute inset-y-0 left-0 bg-white/10 transition-all duration-1000"
@@ -233,21 +237,22 @@ export default function HeroSlider({ setLoginOpen }) {
 
                         <div className="relative z-10">
                           <div className="mb-5 flex items-center justify-between gap-3">
-                            <div className="flex items-center gap-3">
+                            <div className="flex min-w-0 items-center gap-3">
                               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/20 text-sm font-bold">
                                 {index + 1}
                               </span>
 
-                              <span className="font-bold sm:text-lg">
+                              <span className="break-words font-bold sm:text-lg">
                                 {option.text}
                               </span>
                             </div>
 
-                            <span className="text-2xl font-black">
+                            <span className="shrink-0 text-xl sm:text-2xl font-black">
                               {percentage}%
                             </span>
                           </div>
 
+                          {/* Progress bar */}
                           <div className="h-3 overflow-hidden rounded-full bg-black/20">
                             <div
                               className="h-full rounded-full bg-white transition-all duration-1000"
@@ -255,7 +260,8 @@ export default function HeroSlider({ setLoginOpen }) {
                             />
                           </div>
 
-                          <div className="mt-3 flex justify-between text-xs opacity-80">
+                          {/* Vote count */}
+                          <div className="mt-3 flex justify-between gap-2 text-xs opacity-80">
                             <span>Votes received</span>
 
                             <span className="font-bold">
@@ -288,8 +294,8 @@ export default function HeroSlider({ setLoginOpen }) {
                   </button>
                 )}
 
-                {/* Total participation */}
-                <div className="mt-4 flex items-center justify-between rounded-xl border border-white/20 bg-black/10 px-4 py-3">
+                {/* Total Participation */}
+                <div className="mt-4 flex items-center justify-between gap-2 rounded-xl border border-white/20 bg-black/10 px-4 py-3">
                   <span className="text-sm opacity-80">
                     Total participation
                   </span>
@@ -298,7 +304,9 @@ export default function HeroSlider({ setLoginOpen }) {
                     {totalVotes.toLocaleString()} votes
                   </span>
                 </div>
+             
               </div>
+              
             </div>
           </>
         ) : (

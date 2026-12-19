@@ -175,7 +175,7 @@ const Footer = () => {
 
             <div className="flex items-center gap-3">
               <a
-                href="https://www.facebook.com/profile.php?id=61597582174363"
+                href="https://www.facebook.com/profile.php?id=61597317557946"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Facebook"

@@ -101,7 +101,7 @@ const ManagePolls = () => {
   };
 
   useEffect(() => {
-    fetchPolls("", page);
+    fetchPolls(category?.selectedCategory, page);
   }, [page, limit]);
 
   useEffect(() => {
@@ -211,6 +211,7 @@ const ManagePolls = () => {
               <option value="all">All Statuses</option>
               <option value="active">Active</option>
               <option value="inactive">Inactive</option>
+              <option value="latest">Recently Added</option>
               <option value="Infinite">Infinite</option>
               <option value="public">Public</option>
               <option value="private">Private</option>
@@ -220,7 +221,13 @@ const ManagePolls = () => {
             <select
               value={category.selectedCategory}
               onChange={(e) => {
-                fetchPolls(e.target.value, 1);
+                fetchPolls(
+                  e.target.value,
+                  page,
+                  search,
+                  pagination?.votesort,
+                  pagination?.isActive,
+                );
               }}
               className="rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm font-semibold text-gray-700 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
             >

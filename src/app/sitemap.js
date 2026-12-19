@@ -8,7 +8,7 @@ const BASE_URL = config.APP_URL;
 
 export default async function sitemap() {
   try {
-    const response = await fetch(`${BASE_URL}/api/polls/active`, {
+    const response = await fetch(`${BASE_URL}/api/seokeywords/polls-active`, {
       cache: "no-store",
     });
 
@@ -43,8 +43,8 @@ export default async function sitemap() {
           ? result.data
           : [];
 
-    console.log("IS ARRAY:", Array.isArray(categories));
-    console.log("CATEGORY COUNT:", categories.length);
+    // console.log("IS ARRAY:", Array.isArray(categories));
+    // console.log("CATEGORY COUNT:", categories.length);
 
     // Category pages
     const categoryPages = categories.map((category) => ({

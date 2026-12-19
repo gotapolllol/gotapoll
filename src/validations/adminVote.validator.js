@@ -45,7 +45,6 @@ export const getPollVoteStatisticsSchema = z.object({
   query: z.object({}),
 });
 
-
 export const deleteBulkVoteSchema = z.object({
   params: z.object({
     pollId: z.string().regex(/^[0-9a-fA-F]{24}$/, "Invalid poll ID"),
@@ -117,4 +116,23 @@ export const bulkPollpuploadSchema = z.object({
       }),
     ),
   }),
+});
+
+
+export const getSeoKeywordsSchema = z.object({
+  params: z.object({
+    pollId: z.string().regex(/^[0-9a-fA-F]{24}$/, "Invalid poll ID"),
+  }),
+
+  query: z.object({}),
+});
+
+export const updateSeoKeywordsSchema = z.object({
+  params: z.object({
+    pollId: z.string().regex(/^[0-9a-fA-F]{24}$/, "Invalid poll ID"),
+  }),
+
+  query: z.object({}),
+
+  body: z.array(z.string().trim().min(1)),
 });

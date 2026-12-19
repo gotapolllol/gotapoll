@@ -25,5 +25,11 @@ export const bulkPolldonwload = (categoryid) =>
 export const bulkPollupload = (categoryid, data) =>
   api.post(`admin-vote/categories/${categoryid}/bulkpoll`, data);
 
+export const postseoKeywords  = (pollId, data) =>
+  api.post(`admin-vote/polls/${pollId}/seokeywords `, data);
+
+export const getseoKeywords  = (pollId) =>
+  api.get(`admin-vote/polls/${pollId}/seokeywords `);
+
 
 

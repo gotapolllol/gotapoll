@@ -37,7 +37,7 @@ export async function getPublicPollServer(pollId) {
     if (!pollId) return null;
 
     const result = await serverFetch(
-      `/polls/public/${encodeURIComponent(pollId)}`
+      `/seokeywords/poll/${encodeURIComponent(pollId)}`
     );
 
     return result?.data || null;
@@ -51,7 +51,7 @@ export async function getPublicPollServer(pollId) {
 // Get dashboard polls
 export async function getDashboardPollsServer() {
   try {
-    const result = await serverFetch("/polls/dashbord");
+    const result = await serverFetch("/seokeywords/dashbord");
 
     return result?.data || [];
 
@@ -60,10 +60,12 @@ export async function getDashboardPollsServer() {
     return [];
   }
 }
+
+
 // Get categories wise polls
 export async function getCategoriesWisePollsServer() {
   try {
-    const result = await serverFetch("/polls/active");
+    const result = await serverFetch("/seokeywords/polls-active");
 
     return result?.data || [];
 
@@ -79,7 +81,7 @@ export async function getCategoriesPollsServer(categoryId) {
     if (!categoryId) return null;
 
     const result = await serverFetch(
-      `/polls/active-category?categoryId=${encodeURIComponent(categoryId)}`
+      `/seokeywords/active-category?categoryId=${encodeURIComponent(categoryId)}`
     );
 
     return result?.data || [];

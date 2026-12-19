@@ -14,10 +14,19 @@ async function fetchPoll(pollId) {
 }
 
 // Dynamic SEO metadata
+
 export async function generateMetadata({ params }) {
   const { pollId } = await params;
-  const poll = await fetchPoll(pollId);
 
+  let poll;
+
+  try {
+    poll = await fetchPoll(pollId);
+  } catch (error) {
+    console.error("Poll SEO fetch error:", error);
+  }
+
+  // Poll not found
   if (!poll) {
     return {
       title: "Poll Not Found | Gotapoll",
@@ -29,7 +38,7 @@ export async function generateMetadata({ params }) {
     };
   }
 
-  // SEO only for public polls
+  // Private polls should not be indexed
   if (poll.visibility !== "public") {
     return {
       title: "Private Poll | Gotapoll",
@@ -44,30 +53,67 @@ export async function generateMetadata({ params }) {
     };
   }
 
+  // Poll information
   const title = poll.title || "Public Poll";
-  const category = poll.categoryName || "Public Poll";
+  const category = poll.categoryId.name || "Public";
 
-  const description =
-    poll.description?.replace(/\s+/g, " ").trim().slice(0, 155) ||
-    `Vote in ${title} on Gotapoll. Share your opinion and see what others think.`;
+  // Clean description (remove Markdown formatting)
+  const cleanDescription = (poll.description || "")
+    .replace(/\*/g, "")
+    .replace(/[#_`]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
 
-  const canonicalUrl = `${config.APP_URL}/polls/${pollId}`;
+  const description = cleanDescription
+    ? cleanDescription.length > 157
+      ? cleanDescription.slice(0, 157).replace(/\s+\S*$/, "").trim() + "..."
+      : cleanDescription
+    : `Vote in ${title} on Gotapoll. Share your opinion and see what others think.`;
 
-  const indexable = poll.seo?.indexable !== false && poll.pollType !== "email";
+  // Canonical URL
+  const canonicalUrl =
+    `${config.APP_URL.replace(/\/$/, "")}/polls/${pollId}`;
 
-  const keywords = [
+  // Indexing rules
+  const indexable =
+    poll.seo?.indexable !== false &&
+    poll.pollType !== "email";
+
+  // Main SEO keywords
+  const mainKeywords = [
     title,
     `${category} polls`,
     `${category} voting`,
+    `online ${category} polls`,
     "online polls",
     "public voting",
+    "trending polls",
+    "share your opinion",
+    "vote online",
     "Gotapoll",
   ];
 
-  const ogImage = `${config.APP_URL}/og-image.png`;
+  // Extract custom SEO keywords
+  const customKeywords = poll.seoKeywords || [];
+
+  // Combine and remove duplicates
+  const keywords = [
+    ...new Set(
+      [...mainKeywords, ...customKeywords]
+        .filter(Boolean)
+        .map((keyword) => keyword.trim())
+        .filter(Boolean)
+    ),
+  ];
+
+  // Social sharing image
+  const ogImage = `${config.APP_URL.replace(/\/$/, "")}/og-image.png`;
+
+  // SEO title
+  const seoTitle = `${title} | Gotapoll`;
 
   return {
-    title: `${title} | ${APP_NAME}`,
+    title: seoTitle,
     description,
     keywords,
 
@@ -85,7 +131,7 @@ export async function generateMetadata({ params }) {
     },
 
     openGraph: {
-      title,
+      title: seoTitle,
       description,
       url: canonicalUrl,
       siteName: APP_NAME,
@@ -103,12 +149,13 @@ export async function generateMetadata({ params }) {
 
     twitter: {
       card: "summary_large_image",
-      title,
+      title: seoTitle,
       description,
       images: [ogImage],
     },
   };
 }
+
 
 // Poll page
 export default async function PollDetailsPage({ params }) {

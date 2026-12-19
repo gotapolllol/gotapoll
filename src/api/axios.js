@@ -13,7 +13,7 @@ const api = axios.create({
   withCredentials: true,
 });
 
-console.log(config.APP_URL)
+// console.log(config.APP_URL)
 
 // Handle unauthorized responses
 api.interceptors.response.use(

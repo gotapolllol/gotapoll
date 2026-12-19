@@ -1,17 +1,21 @@
+//src/components/poll/PollSettingsModal.jsx
+
 "use client";
+
 
 import React, { useEffect, useState } from "react";
 import { X } from "lucide-react";
 import { updatePoll } from "@/api/voteRequest.api";
 
 const PollSettingsModal = ({ popup, setPopup, pollId }) => {
-  if (!popup.open) return null;
+  if (!popup.open && popup?.source === "bulkVote") return null;
 
   const handleClose = () => {
     setPopup((prev) => ({
       ...prev,
       open: false,
       data: {},
+      source: ""
     }));
   };
 

@@ -1,6 +1,5 @@
 //src/models/Poll.js
 
-
 import mongoose from "mongoose";
 
 const optionSchema = new mongoose.Schema(
@@ -25,7 +24,7 @@ const optionSchema = new mongoose.Schema(
   },
   {
     _id: true,
-  }
+  },
 );
 
 const pollSchema = new mongoose.Schema(
@@ -108,6 +107,11 @@ const pollSchema = new mongoose.Schema(
       default: "poll",
     },
 
+    seoKeywords: {
+      type: [String],
+      default: [],
+    },
+
     qaId: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "QA",
@@ -121,7 +125,7 @@ const pollSchema = new mongoose.Schema(
   },
   {
     timestamps: true,
-  }
+  },
 );
 
 pollSchema.index({
@@ -142,7 +146,6 @@ pollSchema.pre("save", function () {
   }
 });
 
-const Poll =
-  mongoose.models.Poll || mongoose.model("Poll", pollSchema);
+const Poll = mongoose.models.Poll || mongoose.model("Poll", pollSchema);
 
 export default Poll;
